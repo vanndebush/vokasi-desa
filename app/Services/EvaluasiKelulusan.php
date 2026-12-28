@@ -106,7 +106,7 @@ class EvaluasiKelulusan
                     $hasil->nilai_akhir = $akhir;
                     if ($lulus) {
                         $urut++;
-                        $hasil->nomor_sertifikat = sprintf('VD/%s/K%03d/%03d', now()->format('Y'), $kelas->id, $urut);
+                        $hasil->nomor_bukti = sprintf('VD/%s/K%03d/%03d', now()->format('Y'), $kelas->id, $urut);
                     }
                     $hasil->save();
 

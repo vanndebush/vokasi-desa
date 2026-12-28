@@ -10,7 +10,7 @@
                         <td>{{ $d->created_at->translatedFormat('d M Y') }}</td>
                         <td>{{ $d->skor_prioritas }}</td>
                         <td><x-badge :warna="$d->status->warna()">{{ $d->status->label() }}</x-badge></td>
-                        <td class="text-sm text-slate-600">{{ $d->alasan_penolakan ?? $d->hasil?->nomor_sertifikat }}</td>
+                        <td class="text-sm text-slate-600">{{ $d->alasan_penolakan ?? $d->hasil?->nomor_bukti }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="6" class="text-slate-500">Belum ada pendaftaran.</td></tr>

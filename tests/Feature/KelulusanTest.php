@@ -42,7 +42,7 @@ class KelulusanTest extends TestCase
         return $d;
     }
 
-    public function test_finalisasi_menetapkan_kelulusan_dan_sertifikat(): void
+    public function test_finalisasi_menetapkan_kelulusan_dan_nomor_bukti(): void
     {
         $kelas = $this->buatKelas(StatusKelas::Berjalan, hariPertemuan: [-9, -6, -3, -1]);
         $lulus = $this->pesertaDengan($kelas, ['hadir', 'hadir', 'izin', 'hadir'], [75, 75]);
@@ -52,9 +52,9 @@ class KelulusanTest extends TestCase
 
         $this->assertSame(StatusKelas::Selesai, $kelas->fresh()->status);
         $this->assertSame(StatusPendaftaran::Lulus, $lulus->fresh()->status);
-        $this->assertNotNull($lulus->hasil->fresh()->nomor_sertifikat);
+        $this->assertNotNull($lulus->hasil->fresh()->nomor_bukti);
         $this->assertSame(StatusPendaftaran::TidakLulus, $kurangHadir->fresh()->status);
-        $this->assertNull($kurangHadir->hasil->fresh()->nomor_sertifikat);
+        $this->assertNull($kurangHadir->hasil->fresh()->nomor_bukti);
     }
 
     public function test_finalisasi_ditolak_jika_presensi_belum_lengkap(): void
