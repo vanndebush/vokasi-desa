@@ -11,7 +11,7 @@ class HasilPelatihan extends Model
 
     protected $fillable = [
         'pendaftaran_id', 'nilai_tugas', 'nilai_praktik',
-        'nilai_akhir', 'persentase_hadir', 'nomor_sertifikat',
+        'nilai_akhir', 'persentase_hadir', 'nomor_bukti',
     ];
 
     protected function casts(): array

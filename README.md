@@ -94,7 +94,7 @@ Uji memakai SQLite di memori, jadi tidak mengubah basis data MariaDB.
 
 ## Di luar lingkup
 
-Notifikasi WhatsApp/SMS/email, integrasi nyata dengan Dukcapil/DTSEN/Disnaker (status DTSEN berupa pernyataan peserta yang diverifikasi admin), unggah dokumen, wawancara, persetujuan berjenjang, AK/I, penyaluran kerja, laporan/ekspor, dan cetak sertifikat.
+Notifikasi WhatsApp/SMS/email, integrasi nyata dengan Dukcapil/DTSEN/Disnaker (status DTSEN berupa pernyataan peserta yang diverifikasi admin), unggah dokumen, wawancara, persetujuan berjenjang, AK/I, penyaluran kerja, laporan/ekspor, dan cetak PDF bukti keikutsertaan (aplikasi hanya menerbitkan nomornya; sertifikat kompetensi wewenang LSP berlisensi BNSP).
 
 ## Struktur repositori
 

@@ -52,8 +52,8 @@
                         <dt class="text-slate-500">Nilai tugas</dt><dd>{{ $terbaru->hasil?->nilai_tugas ?? '—' }}</dd>
                         <dt class="text-slate-500">Nilai praktik</dt><dd>{{ $terbaru->hasil?->nilai_praktik ?? '—' }}</dd>
                         <dt class="text-slate-500">Nilai akhir</dt><dd>{{ $terbaru->hasil?->nilai_akhir ?? 'Setelah finalisasi' }}</dd>
-                        @if ($terbaru->hasil?->nomor_sertifikat)
-                            <dt class="text-slate-500">No. sertifikat</dt><dd class="font-semibold">{{ $terbaru->hasil->nomor_sertifikat }}</dd>
+                        @if ($terbaru->hasil?->nomor_bukti)
+                            <dt class="text-slate-500">No. bukti keikutsertaan</dt><dd class="font-semibold">{{ $terbaru->hasil->nomor_bukti }}</dd>
                         @endif
                     </dl>
                     <p class="mt-3 text-xs text-slate-500">Syarat lulus: hadir ≥ {{ config('vokasi.min_persen_hadir') }}% (hanya status "hadir" yang dihitung) dan nilai akhir ≥ {{ config('vokasi.min_nilai_akhir') }}.</p>
