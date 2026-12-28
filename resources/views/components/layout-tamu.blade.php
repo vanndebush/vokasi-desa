@@ -19,5 +19,5 @@
             {{ $slot }}
         </div>
     </div>
-    </html>
 </body>
+</html>
