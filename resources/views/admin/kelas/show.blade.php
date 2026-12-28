@@ -28,7 +28,7 @@
         </div>
     </div>
 
-    <div class="grid gap-4 md:grid-cols-4">
+    <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
         <div class="kartu"><div class="text-sm text-slate-500">Kuota</div><div class="text-2xl font-bold">{{ $kelas->kuota }}</div></div>
         <div class="kartu"><div class="text-sm text-slate-500">Diterima</div><div class="text-2xl font-bold">{{ $kelas->jumlahDiterima() }}</div></div>
         <div class="kartu"><div class="text-sm text-slate-500">Sisa kursi</div><div class="text-2xl font-bold">{{ $kelas->sisaKursi() }}</div></div>
