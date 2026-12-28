@@ -82,11 +82,11 @@ class DatabaseSeeder extends Seeder
         $this->waktu($hariIni->copy()->subDays(28));
         $p2 = [
             'rina' => $this->daftar($k2, 'Rina Lestari', 'P', 22, true, StatusKegiatan::TidakKetiganya),
-            'agus' => $this->daftar($k2, 'Agus Setiawan', 'L', 32, false, StatusKegiatan::Bekerja),
+            'agus' => $this->daftar($k2, 'Agus Setiawan', 'L', 29, false, StatusKegiatan::Bekerja),
             'putri' => $this->daftar($k2, 'Putri Ayu', 'P', 20, true, StatusKegiatan::TidakKetiganya),
             'bayu' => $this->daftar($k2, 'Bayu Kurniawan', 'L', 25, false, StatusKegiatan::TidakKetiganya),
             'wulan' => $this->daftar($k2, 'Wulan Sari', 'P', 27, true, StatusKegiatan::Pelatihan),
-            'eko' => $this->daftar($k2, 'Eko Prasetyo', 'L', 34, false, StatusKegiatan::Bekerja),
+            'eko' => $this->daftar($k2, 'Eko Prasetyo', 'L', 27, false, StatusKegiatan::Bekerja),
             'indah' => $this->daftar($k2, 'Indah Permata', 'P', 18, false, StatusKegiatan::Sekolah),
         ];
         $hendra = $this->daftar($k2, 'Hendra Wijaya', 'L', 30, false, StatusKegiatan::Bekerja);
@@ -133,13 +133,13 @@ class DatabaseSeeder extends Seeder
         $this->daftar($k3, 'Maya Safitri', 'P', 20, true, StatusKegiatan::TidakKetiganya);
         $this->daftar($k3, 'Ilham Fauzi', 'L', 24, true, StatusKegiatan::Bekerja);
         $this->daftar($k3, 'Nadia Putri', 'P', 21, false, StatusKegiatan::TidakKetiganya);
-        $this->daftar($k3, 'Arif Budiman', 'L', 31, false, StatusKegiatan::Bekerja);
+        $this->daftar($k3, 'Arif Budiman', 'L', 27, false, StatusKegiatan::Bekerja);
 
         $this->buatKelas('Servis Sepeda Motor', 'Perawatan berkala dan perbaikan ringan sepeda motor.',
             $rahmat, 12, $hariIni->copy()->addDays(40), $hariIni->copy()->addDays(70), [], []);
 
         $this->waktu($hariIni);
-        $this->buatPeserta('Yoga Saputra', 'L', 37);
+        $this->buatPeserta('Yoga Saputra', 'L', 31);
         $this->buatPeserta('Lina Marlina', 'P', 22, wilayah: '337502');
 
         Carbon::setTestNow();
