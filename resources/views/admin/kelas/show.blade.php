@@ -16,8 +16,7 @@
                 <a class="tombol-garis" href="{{ route('admin.kelas.edit', $kelas) }}">Ubah data kelas</a>
             @endif
             @if ($langkahBerikut)
-                <form method="POST" action="{{ route('admin.kelas.status', $kelas) }}"
-                      onsubmit="return confirm('{{ $langkahBerikut[1] }}? Langkah ini tidak bisa dibatalkan.')">
+                <form method="POST" action="{{ route('admin.kelas.status', $kelas) }}" onsubmit="return confirm('{{ $langkahBerikut[1] }}? Langkah ini tidak bisa dibatalkan.')">
                     @csrf
                     <input type="hidden" name="status" value="{{ $langkahBerikut[0]->value }}">
                     <button class="tombol">{{ $langkahBerikut[1] }}</button>
