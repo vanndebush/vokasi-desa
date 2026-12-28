@@ -17,7 +17,7 @@ class PendaftaranTest extends TestCase
 
     public function test_batas_usia(): void
     {
-        foreach ([16 => false, 17 => true, 35 => true, 36 => false] as $usia => $layak) {
+        foreach ([15 => false, 16 => true, 30 => true, 31 => false] as $usia => $layak) {
             $kelas = $this->buatKelas();
             $peserta = $this->buatPeserta(today()->subYears($usia));
             $this->kirim($peserta, $kelas);
@@ -25,9 +25,9 @@ class PendaftaranTest extends TestCase
         }
     }
 
-    public function test_usia_36_kurang_sehari_masih_35_tahun(): void
+    public function test_usia_31_kurang_sehari_masih_30_tahun(): void
     {
-        $peserta = $this->buatPeserta(today()->subYears(36)->addDay());
+        $peserta = $this->buatPeserta(today()->subYears(31)->addDay());
         $this->kirim($peserta, $this->buatKelas());
         $this->assertDatabaseCount('pendaftaran', 1);
     }
@@ -56,11 +56,20 @@ class PendaftaranTest extends TestCase
 
     public function test_skor_prioritas_dihitung_sistem(): void
     {
-        $peserta = $this->buatPeserta(today()->subYears(31));
+        $peserta = $this->buatPeserta(today()->subYears(25));
         $this->kirim($peserta, $this->buatKelas(), ['is_dtsen' => '1', 'status_kegiatan' => 'bekerja']);
         $d = Pendaftaran::first();
         $this->assertSame(50, $d->skor_prioritas);
         $this->assertSame(StatusPendaftaran::Menunggu, $d->status);
         $this->assertDatabaseHas('riwayat_status', ['subjek_id' => $d->id, 'ke' => 'menunggu', 'oleh_user_id' => $peserta->id]);
+    }
+
+    public function test_batas_usia_skor_prioritas(): void
+    {
+        foreach ([24 => 75, 25 => 50] as $usia => $skor) {
+            $peserta = $this->buatPeserta(today()->subYears($usia));
+            $this->kirim($peserta, $this->buatKelas(), ['is_dtsen' => '1', 'status_kegiatan' => 'bekerja']);
+            $this->assertSame($skor, Pendaftaran::where('peserta_id', $peserta->id)->value('skor_prioritas'), "usia {$usia}");
+        }
     }
 }

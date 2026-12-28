@@ -61,7 +61,7 @@ Semua akun memakai password `password`.
 | Peserta | siti.aminah@vokasi.test | Lulus tepat di batas (hadir 75%, nilai 75) |
 | Peserta | nur.aisyah@vokasi.test | Tidak lulus (nilai akhir 74,5) |
 | Peserta | rina.lestari@vokasi.test | Sedang mengikuti kelas berjalan |
-| Peserta | yoga.saputra@vokasi.test | Usia 37: pendaftaran akan ditolak |
+| Peserta | yoga.saputra@vokasi.test | Usia 31: pendaftaran akan ditolak (batas 16–30) |
 | Peserta | lina.marlina@vokasi.test | NIK di luar wilayah program: pendaftaran akan ditolak |
 
 ## Aturan bisnis utama
@@ -71,9 +71,9 @@ Semua aturan ditegakkan di server (bukan hanya di antarmuka). Angkanya ada di `c
 | Kode | Aturan | Tempat di kode |
 |---|---|---|
 | REQ-F01 | NIK 16 digit, unik, dan digit 7–12 cocok dengan tanggal lahir (perempuan +40) | `app/Support/Nik.php`, `RegisterController` |
-| REQ-D01 | Usia 17–35 tahun saat mendaftar; 6 digit awal NIK = kode wilayah program | `app/Services/KelayakanPendaftaran.php` |
+| REQ-D01 | Usia 16–30 tahun saat mendaftar (UU 40/2009 Pasal 1 angka 1); 6 digit awal NIK = kode wilayah program | `app/Services/KelayakanPendaftaran.php` |
 | REQ-D04 | Satu peserta hanya boleh punya satu pendaftaran aktif | `KelayakanPendaftaran` |
-| REQ-D05 | Skor prioritas: DTSEN, NEET, usia ≤30, belum pernah ikut (masing-masing 25) | `KelayakanPendaftaran::hitungSkor` |
+| REQ-D05 | Skor prioritas: DTSEN, NEET, usia ≤ 24 (rentang NEET BPS), belum pernah ikut (masing-masing 25) | `KelayakanPendaftaran::hitungSkor` |
 | REQ-D02 | ⌈40% × kuota⌉ kursi dicadangkan untuk peserta DTSEN selama pendaftaran dibuka | `app/Services/KeputusanPendaftaran.php` |
 | REQ-F04 | Lulus jika hadir ≥75% (hanya "hadir") dan (tugas + praktik)/2 ≥75 | `app/Services/EvaluasiKelulusan.php` |
 | REQ-N01 | Presensi tetap tercatat saat offline, dikirim otomatis saat online | `resources/js/presensi-offline.js`, `PencatatanPresensi` |
