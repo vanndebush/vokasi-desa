@@ -79,6 +79,9 @@ Semua aturan ditegakkan di server (bukan hanya di antarmuka). Angkanya ada di `c
 | REQ-N01 | Presensi tetap tercatat saat offline, dikirim otomatis saat online | `resources/js/presensi-offline.js`, `PencatatanPresensi` |
 | REQ-N03 | Hak akses per peran (HTTP 403) | `app/Http/Middleware/PastikanPeran.php` |
 | REQ-F07 | Riwayat setiap perubahan status (siapa, kapan) | `app/Models/Concerns/PunyaStatus.php` |
+| REQ-D03 | Nomor bukti keikutsertaan `VD/{tahun}/K{kelas}/{urut}` hanya untuk peserta lulus | `EvaluasiKelulusan::finalisasi` |
+| REQ-N04 | Tanpa gulir samping di layar 360 px (tabel ditumpuk, menu burger) dan tanpa aset dari internet | `resources/css/app.css`, `resources/js/tabel-responsif.js` |
+| Keamanan | Login ditahan 60 detik setelah 5 kali gagal (per email + alamat IP) | `app/Http/Controllers/Auth/LoginController.php` |
 
 State machine:
 - **Kelas:** `draft → dibuka → ditutup → berjalan → selesai` (lihat `app/Enums/StatusKelas.php`)
@@ -95,6 +98,10 @@ Uji memakai SQLite di memori, jadi tidak mengubah basis data MariaDB.
 ## Di luar lingkup
 
 Notifikasi WhatsApp/SMS/email, integrasi nyata dengan Dukcapil/DTSEN/Disnaker (status DTSEN berupa pernyataan peserta yang diverifikasi admin), unggah dokumen, wawancara, persetujuan berjenjang, AK/I, penyaluran kerja, laporan/ekspor, dan cetak PDF bukti keikutsertaan (aplikasi hanya menerbitkan nomornya; sertifikat kompetensi wewenang LSP berlisensi BNSP).
+
+## Video demo
+
+Tautan: -
 
 ## Struktur repositori
 
