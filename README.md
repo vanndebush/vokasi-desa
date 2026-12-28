@@ -7,17 +7,17 @@ Proyek mata kuliah Rekayasa Perangkat Lunak, kelompok Ceria (A11.43UG2), Univers
 ## Teknologi
 
 - PHP 8.3+, Laravel 13
-- MariaDB 10.6+ (atau MySQL 8)
+- MariaDB 10.3+ (MariaDB bawaan XAMPP bisa dipakai)
 - Blade + Tailwind CSS 4 (di-build lokal dengan Vite, tanpa CDN, sehingga bisa dipakai tanpa internet)
 - JavaScript biasa untuk presensi offline (localStorage)
 
 ## Menjalankan dari nol
 
-Prasyarat: PHP 8.3+ (ekstensi `pdo_mysql`, `mbstring`, `intl`, `xml`, `zip`), Composer 2, Node.js 20+, dan MariaDB yang sedang berjalan.
+Prasyarat: PHP 8.3+ (ekstensi `pdo_mysql`, `mbstring`, `intl`, `xml`, `zip`), Composer 2, Node.js 20+, dan MariaDB yang sedang berjalan. Cek dengan `php -v`, `composer -V`, dan `node -v`. Laravel 13 tidak bisa berjalan di PHP 8.2 ke bawah.
 
 1. **Ambil kode**
    ```bash
-   git clone <url-repositori> vokasi-desa
+   git clone https://github.com/vanndebush/vokasi-desa.git
    cd vokasi-desa
    ```
 2. **Pasang dependensi**
@@ -25,16 +25,19 @@ Prasyarat: PHP 8.3+ (ekstensi `pdo_mysql`, `mbstring`, `intl`, `xml`, `zip`), Co
    composer install
    npm install
    ```
-3. **Buat basis data dan pengguna MariaDB** (sekali saja)
-   ```bash
-   sudo mariadb -e "CREATE DATABASE vokasi_desa; CREATE USER 'vokasi'@'localhost' IDENTIFIED BY 'vokasi'; GRANT ALL ON vokasi_desa.* TO 'vokasi'@'localhost';"
+3. **Buat basis data** (sekali saja)
+
+   Buka phpMyAdmin atau HeidiSQL, lalu jalankan SQL berikut. Nama basis data mengandung tanda hubung, jadi wajib diapit tanda backtick.
+   ```sql
+   CREATE DATABASE `rpl_vokasi-desa` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
    ```
 4. **Siapkan konfigurasi**
    ```bash
    cp .env.example .env
    php artisan key:generate
    ```
-   Buka `.env`, lalu isi `DB_PASSWORD=vokasi` (atau password yang Anda buat pada langkah 3).
+   Di Command Prompt Windows, ganti `cp` dengan `copy`.
+   `.env.example` memakai pengguna `root` tanpa password (bawaan XAMPP). Bila MariaDB Anda memakai pengguna atau password lain, ubah `DB_USERNAME` dan `DB_PASSWORD` di `.env`. File `.env` tidak ikut di-push.
 5. **Buat tabel dan data demo**
    ```bash
    php artisan migrate:fresh --seed
